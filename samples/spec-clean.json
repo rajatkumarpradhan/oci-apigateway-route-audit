@@ -1,0 +1,28 @@
+{
+  "displayName": "orders-api",
+  "pathPrefix": "/v1",
+  "routes": [
+    {
+      "path": "/v1/orders",
+      "methods": ["GET"],
+      "backend": {"type": "ORACLE_FUNCTIONS_BACKEND", "functionId": "ocid1.fnfunc.oc1.ap-mumbai-1.example", "connectTimeoutInSeconds": 10},
+      "authorization": {"type": "JWT_AUTHENTICATION"}
+    },
+    {
+      "path": "/v1/orders/{orderId}",
+      "methods": ["GET", "DELETE"],
+      "backend": {"type": "ORACLE_FUNCTIONS_BACKEND", "functionId": "ocid1.fnfunc.oc1.ap-mumbai-1.example", "connectTimeoutInSeconds": 10}
+    },
+    {
+      "path": "/v1/health",
+      "methods": ["GET"],
+      "backend": {"type": "STOCK_RESPONSE_BACKEND", "status": 200},
+      "authorization": {"type": "ANONYMOUS"}
+    }
+  ],
+  "requestPolicies": {
+    "authentication": {"type": "JWT_AUTHENTICATION", "isAnonymousAccessAllowed": false},
+    "cors": {"allowedOrigins": ["https://shop.example.com"], "allowedMethods": ["GET"]},
+    "rateLimiting": {"rateKey": "CLIENT_IP", "rateInRequestsPerSecond": 50}
+  }
+}
