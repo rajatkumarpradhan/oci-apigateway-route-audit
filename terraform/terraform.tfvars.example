@@ -1,0 +1,10 @@
+tenancy_ocid            = "ocid1.tenancy.oc1..example"
+region                  = "ap-mumbai-1"
+compartment_id          = "ocid1.compartment.oc1..example"
+subnet_id               = "ocid1.subnet.oc1.ap-mumbai-1.example"
+gateway_display_name    = "orders-gateway"
+deployment_display_name = "orders-api"
+endpoint_type           = "PUBLIC"
+path_prefix             = "/v1"
+allowed_origins         = ["https://shop.example.com"]
+rate_limit_per_second   = 50
