@@ -1,0 +1,34 @@
+{
+  "displayName": "checkout-api",
+  "pathPrefix": "/v1",
+  "routes": [
+    {
+      "path": "/v1/checkout",
+      "methods": ["POST"],
+      "backend": {"type": "HTTP_BACKEND", "url": "http://internal.example.com/checkout", "connectTimeoutInSeconds": 300}
+    },
+    {
+      "path": "/v1/orders",
+      "methods": ["GET"],
+      "backend": {"type": "ORACLE_FUNCTIONS_BACKEND"}
+    },
+    {
+      "path": "/v1/orders",
+      "methods": ["GET"],
+      "backend": {"type": "ORACLE_FUNCTIONS_BACKEND", "functionId": "ocid1.fnfunc.oc1.ap-mumbai-1.example"}
+    },
+    {
+      "path": "/admin/reset",
+      "methods": ["POST"],
+      "backend": {"type": "GRPC_BACKEND", "url": "https://grpc.example.com"}
+    },
+    {
+      "path": "/v1/ping",
+      "methods": [],
+      "backend": {"type": "STOCK_RESPONSE_BACKEND", "status": 200}
+    }
+  ],
+  "requestPolicies": {
+    "cors": {"allowedOrigins": ["*"], "allowedMethods": ["GET", "POST"]}
+  }
+}
